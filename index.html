@@ -2618,5 +2618,52 @@ if ('serviceWorker' in navigator) {
     });
   })();
 </script>
+  <button id="openGuideBtn" type="button" style="position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:9998; padding:7px 14px; border:1px solid rgba(255,255,255,0.35); border-radius:999px; background:rgba(15,23,42,0.88); color:#fff; font-size:12px; font-weight:700; box-shadow:0 4px 12px rgba(0,0,0,0.2); cursor:pointer; white-space:nowrap;">
+  사용 설명서
+</button>
+
+<div id="guideModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; padding:16px; overflow:auto;">
+  <div style="max-width:560px; margin:32px auto; background:#fff; color:#111; border-radius:14px; padding:20px; line-height:1.65; box-shadow:0 12px 32px rgba(0,0,0,0.3);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #e5e7eb; padding-bottom:10px;">
+      <h2 style="margin:0; font-size:18px;">시라소니영어킹 사용 설명서</h2>
+      <button id="closeGuideBtn" type="button" style="padding:6px 12px; border:1px solid #d1d5db; border-radius:8px; background:#f9fafb; color:#111; cursor:pointer;">닫기</button>
+    </div>
+
+    <h3 style="margin:16px 0 6px; font-size:15px;">1. API 키 발급 및 등록</h3>
+    <ol style="margin:0; padding-left:20px;">
+      <li>
+        발급 페이지로 이동해 로그인한 뒤 새 API 키를 생성합니다:
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:600;">API 키 발급 페이지 열기</a>
+      </li>
+      <li>발급된 키를 복사한 뒤 앱의 <strong>설정</strong> 화면 API 입력란에 붙여넣고 저장합니다.</li>
+      <li>발급받은 키는 타인과 공유하지 마시고, 내 기기/브라우저 설정에만 보관해 사용하세요.</li>
+    </ol>
+
+    <h3 style="margin:16px 0 6px; font-size:15px;">2. 기본 앱 사용법</h3>
+    <ul style="margin:0; padding-left:20px;">
+      <li>학습 화면에서 재생·다음·반복 버튼을 눌러 문장이나 단어를 학습합니다.</li>
+      <li>재생 속도 설정에서 <strong>0.70배속</strong> 등 원하는 속도로 조절해 들을 수 있습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById("openGuideBtn");
+    const closeBtn = document.getElementById("closeGuideBtn");
+    const modal = document.getElementById("guideModal");
+    if (!openBtn || !closeBtn || !modal) return;
+
+    openBtn.addEventListener("click", function () {
+      modal.style.display = "block";
+    });
+    closeBtn.addEventListener("click", function () {
+      modal.style.display = "none";
+    });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) modal.style.display = "none";
+    });
+  })();
+</script>
 </body>
 </html>
