@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 시라소니영어킹 빌드 2026.12.08 v6 (천천히 말하기 속도 0.70배속 최적화) -->
+<!-- 시라소니영어킹 빌드 2026.12.09 v6 (GitHub Pages 아이콘 상대경로 & 천천히 말하기 0.70배속 적용) -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>시라소니영어킹</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
   <style>
     :root {
       --primary: #2563eb;
@@ -397,6 +397,7 @@
     .speech-result.good { background: var(--success-bg); color: #166534; }
     .speech-result.try { background: var(--warning-bg); color: #92400e; }
 
+    /* Empty Onboarding Card */
     .empty-hero {
       background: #fff;
       border-radius: 20px;
@@ -422,6 +423,7 @@
       gap: 10px;
     }
 
+    /* Shared Panel, Review, Exam, Quiz, Roleplay Styles */
     .panel-card {
       background: #fff;
       border-radius: 18px;
@@ -547,6 +549,7 @@
       margin-top: 2px;
     }
 
+    /* Attendance Calendar Styles */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -619,6 +622,7 @@
       text-align: center;
     }
 
+    /* Roleplay Chat UI */
     .mission-box {
       background: #f0fdfa;
       border: 1.5px solid #5eead4;
@@ -740,6 +744,7 @@
       color: #4c1d95;
     }
 
+    /* Modal Styles */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -861,6 +866,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Bottom Nav (6 Tabs) */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -895,7 +901,7 @@
 
 <header>
   <div class="header-top">
-    <button type="button" class="app-title" onclick="goHome()" title="홈으로 이동"><img src="/icon-192.png" alt="시라소니영어킹" class="app-logo-img" /><span>시라소니영어킹</span></button>
+    <button type="button" class="app-title" onclick="goHome()" title="홈으로 이동"><img src="./icon-192.png" alt="시라소니영어킹" class="app-logo-img" /><span>시라소니영어킹</span></button>
     <div class="header-actions">
       <div class="badge-total" id="totalDoneBadge">누적 암기 0 / 0</div>
       <button class="icon-header-btn" onclick="openAiModal(true)">⚙️ AI 설정</button>
@@ -913,6 +919,7 @@
 </header>
 
 <div class="container">
+  <!-- TAB 1: 오늘의 학습 -->
   <section id="tab-study">
     <div class="day-tabs" id="dayTabsContainer"></div>
 
@@ -954,6 +961,7 @@
     <div id="studyList"></div>
   </section>
 
+  <!-- TAB 2: 복습 모드 -->
   <section id="tab-review" class="hidden">
     <div class="quick-bar">
       <span>🇰🇷 기본 설정: 한국어 뜻만 보고 영어 정답 맞히기</span>
@@ -979,6 +987,7 @@
     </div>
   </section>
 
+  <!-- TAB 3: AI 롤플레잉 대화 -->
   <section id="tab-roleplay" class="hidden">
     <div class="day-tabs" id="rpScenarioTabs">
       <button class="pill-btn active" onclick="selectRpScenario(this, '배운 표현에 딱 맞는 자연스러운 일상 대화 상황')" id="rp-auto">🎯 배운 표현 맞춤</button>
@@ -1017,6 +1026,7 @@
     </div>
   </section>
 
+  <!-- TAB 4: 출석체크 캘린더 -->
   <section id="tab-attendance" class="hidden">
     <div class="stat-grid">
       <div class="stat-box">
@@ -1053,6 +1063,7 @@
     </div>
   </section>
 
+  <!-- TAB 5: 3일 정기시험 -->
   <section id="tab-exam" class="hidden">
     <div class="stat-grid">
       <div class="stat-box">
@@ -1096,6 +1107,7 @@
     <div id="examResult" class="panel-card hidden"></div>
   </section>
 
+  <!-- TAB 6: 무작위 퀴즈 -->
   <section id="tab-quiz" class="hidden">
     <div class="day-tabs">
       <button class="pill-btn active" onclick="setQuizMode('mix')" id="qmode-mix">🎲 종합 랜덤</button>
@@ -1121,6 +1133,7 @@
   </section>
 </div>
 
+<!-- AI Generation & Settings Modal -->
 <div class="modal-backdrop hidden" id="aiModal" onclick="if(event.target===this) closeAiModal()">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -1170,7 +1183,7 @@
           <b>🧘 차분하게</b>
           <span>0.75배속</span>
         </div>
-        <div class="tier-card selected" id="norm-085" onclick="selectNormalRate(0.85, true)">
+        <div class="tier-card selected" id="norm-095" onclick="selectNormalRate(0.95, true)">
           <b>🗣️ 자연 회화</b>
           <span>0.85배속 (추천)</span>
         </div>
@@ -1269,10 +1282,12 @@ let quizMode = 'mix';
 let quizCurrent = null;
 let quizStreak = 0;
 
+// Attendance calendar state
 const nowDate = new Date();
 let calYear = nowDate.getFullYear();
 let calMonth = nowDate.getMonth();
 
+// Roleplay State
 let rpScenario = '배운 표현에 딱 맞는 자연스러운 일상 대화 상황';
 let rpMissions = [];
 let rpHistory = [];
@@ -1548,6 +1563,7 @@ function practiceCardSpeech(id) {
   }, btn);
 }
 
+// FAST FETCH WITH TIMEOUT
 async function fetchWithTimeout(url, options = {}, timeoutMs = 35000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -1558,6 +1574,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 35000) {
   }
 }
 
+// GEMINI API HELPER
 async function callGeminiWithFallback(rawKey, promptText, onProgress) {
   const apiKey = rawKey.trim().replace(/^["']|["']$/g, '');
   let lastError = null;
@@ -1658,6 +1675,7 @@ async function callGeminiWithFallback(rawKey, promptText, onProgress) {
   throw lastError || new Error('응답 시간이 초과되었거나 모델을 찾을 수 없습니다.');
 }
 
+// AI MODAL & SETTINGS (With * Masking)
 function maskKeyStars(key) {
   if (!key) return '';
   return '*'.repeat(Math.min(36, Math.max(24, key.length)));
@@ -1921,6 +1939,7 @@ async function generateNewDay() {
   }
 }
 
+// HOME BUTTON ACTION (Sirasone Icon Click)
 function goHome() {
   closeAiModal();
   switchTab('study');
@@ -1935,6 +1954,7 @@ function goHome() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// TAB SWITCHING
 function switchTab(tab) {
   ['study', 'review', 'roleplay', 'attendance', 'exam', 'quiz'].forEach(t => {
     document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
@@ -1947,6 +1967,7 @@ function switchTab(tab) {
   if (tab === 'quiz') nextQuiz();
 }
 
+// ATTENDANCE CALENDAR
 function changeCalMonth(delta) {
   calMonth += delta;
   if (calMonth < 0) {
@@ -2036,6 +2057,7 @@ function showCalDayDetail(dateKey) {
   }
 }
 
+// ROLEPLAY CONVERSATION MODE
 function selectRpScenario(btn, scenarioText) {
   document.querySelectorAll('#rpScenarioTabs .pill-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -2263,6 +2285,7 @@ JSON으로만 응답:
   }
 }
 
+// REVIEW MODE
 function nextReviewItem() {
   const all = getAllData();
   if (all.length === 0) {
@@ -2320,6 +2343,7 @@ function checkReviewText() {
   gradeReview(val);
 }
 
+// 3-DAY REGULAR EXAM MODE
 function refreshExamStats() {
   document.getElementById('examPoolCount').textContent = `${completedIds.length}개`;
   document.getElementById('examBestScore').textContent = bestExamScore !== null ? `${bestExamScore}점` : '-';
@@ -2417,6 +2441,7 @@ function finishExam() {
   `;
 }
 
+// RANDOM QUIZ MODE
 function setQuizMode(m) {
   quizMode = m;
   ['mix', 'en2ko', 'ko2en', 'listen'].forEach(k => document.getElementById(`qmode-${k}`).classList.toggle('active', k === m));
@@ -2484,13 +2509,14 @@ function selectQuizChoice(btn, chosenId) {
   document.getElementById('quizNextBtn').classList.remove('hidden');
 }
 
+// INIT
 renderDayTabs();
 updateHeaderProgress();
 renderStudyList();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js?v=4').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
   });
 }
 </script>
