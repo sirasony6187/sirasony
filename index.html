@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 시라소니영어킹 빌드 2026.12.09 v6 (GitHub Pages 아이콘 상대경로 & 천천히 말하기 0.70배속 적용) -->
+<!-- 시라소니영어킹 빌드 2026.12.09 v7 (버튼 동작/캐시 초기화 & 아이콘·0.70배속 최종) -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -1183,7 +1183,7 @@
           <b>🧘 차분하게</b>
           <span>0.75배속</span>
         </div>
-        <div class="tier-card selected" id="norm-095" onclick="selectNormalRate(0.95, true)">
+        <div class="tier-card selected" id="norm-085" onclick="selectNormalRate(0.85, true)">
           <b>🗣️ 자연 회화</b>
           <span>0.85배속 (추천)</span>
         </div>
@@ -2515,8 +2515,12 @@ updateHeaderProgress();
 renderStudyList();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
+  window.addEventListener('load', async () => {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) { await r.unregister(); }
+    } catch (e) {}
+    navigator.serviceWorker.register('./sw.js?v=7').catch(() => {});
   });
 }
 </script>
