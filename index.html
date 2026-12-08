@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<!-- 시라소니영어킹 빌드 2026.12.08 v6 (천천히 말하기 속도 0.70배속 최적화) -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="application-name" content="시라소니영어킹" />
+  <meta name="apple-mobile-web-app-title" content="시라소니영어킹" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>시라소니영어킹</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --ai-purple: #7c3aed;
+      --ai-light: #f5f3ff;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #fff;
+      padding: 15px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .app-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: #fff;
+      padding: 2px 4px 2px 0;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .app-title:active {
+      transform: scale(0.96);
+      opacity: 0.85;
+    }
+    .app-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-total {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-header-btn {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .progress-wrap {
+      background: rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #4ade80;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .day-tabs, .filter-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .day-tabs::-webkit-scrollbar, .filter-tabs::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .pill-btn.ai-gen-pill {
+      background: linear-gradient(135deg, #6d28d9, #7c3aed);
+      color: #fff;
+      border-color: #6d28d9;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28);
+    }
+    .action-banners {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mini-banner {
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .mini-banner:active { transform: scale(0.98); }
+    .mini-banner.purple {
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      border: 1.5px solid #c4b5fd;
+      color: #4c1d95;
+    }
+    .mini-banner.teal {
+      background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+      border: 1.5px solid #5eead4;
+      color: #115e59;
+    }
+    .mini-banner b {
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .mini-banner span {
+      font-size: 0.75rem;
+      line-height: 1.35;
+      opacity: 0.9;
+    }
+    .mini-banner-btn {
+      align-self: flex-start;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
+    .topic-badge-bar {
+      background: #fff;
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: #5b21b6;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quick-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .btn-mini {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .tag-word { background: #e0e7ff; color: #3730a3; }
+    .tag-sent { background: #fef3c7; color: #92400e; }
+    .tag-ai { background: #ede9fe; color: #5b21b6; margin-left: 4px; }
+    .check-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .check-btn.done {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .en-main {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 4px 0 3px;
+      line-height: 1.35;
+    }
+    .phonetic {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .ko-main {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    .audio-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .action-btn:active { transform: scale(0.97); }
+    .action-btn.mic {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .action-btn.mic.listening {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .dialogue-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .dialogue-line {
+      cursor: pointer;
+      padding: 2px 0;
+      font-weight: 600;
+    }
+    .dialogue-line:hover { color: var(--primary); }
+    .dialogue-ko {
+      color: #475569;
+      font-size: 0.82rem;
+      margin-top: 3px;
+    }
+    .grammar-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .grammar-row {
+      margin-bottom: 4px;
+      color: #1e3a8a;
+    }
+    .grammar-reason {
+      color: #475569;
+    }
+    .speech-result {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+    .speech-result.show { display: block; }
+    .speech-result.good { background: var(--success-bg); color: #166534; }
+    .speech-result.try { background: var(--warning-bg); color: #92400e; }
+
+    .empty-hero {
+      background: #fff;
+      border-radius: 20px;
+      padding: 26px 18px;
+      text-align: center;
+      border: 2px dashed #cbd5e1;
+      margin-top: 8px;
+    }
+    .empty-hero h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .empty-hero p {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .hero-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
+      transition: all 0.25s;
+    }
+    .panel-card.correct-state {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+    .panel-card.wrong-state {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    .prompt-ko {
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 16px 0;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .input-group {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .text-input {
+      flex: 1;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+      width: 100%;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .primary-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .full-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .feedback-box.correct {
+      display: block;
+      background: var(--success-bg);
+      color: #14532d;
+      border: 1.5px solid #4ade80;
+    }
+    .feedback-box.wrong {
+      display: block;
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border: 1.5px solid #f87171;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      margin-bottom: 9px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+    .choice-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .cal-month-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .cal-weekdays div:first-child { color: #dc2626; }
+    .cal-weekdays div:last-child { color: #2563eb; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      position: relative;
+      padding: 2px;
+    }
+    .cal-cell.empty {
+      border: none;
+      background: transparent;
+      cursor: default;
+    }
+    .cal-cell.attended {
+      background: var(--success-bg);
+      border-color: #4ade80;
+      color: #14532d;
+    }
+    .cal-cell.today {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .cal-stamp {
+      font-size: 0.72rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .cal-detail {
+      margin-top: 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: #334155;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .mission-box {
+      background: #f0fdfa;
+      border: 1.5px solid #5eead4;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .mission-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mission-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mission-chip {
+      background: #fff;
+      border: 1.5px solid #99f6e4;
+      color: #115e59;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mission-chip.used {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .scene-banner {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #1e3a8a;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding: 4px 2px 8px;
+    }
+    .chat-bubble {
+      max-width: 88%;
+      padding: 11px 13px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      position: relative;
+    }
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-bottom-left-radius: 4px;
+      color: var(--text);
+    }
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .chat-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-ko-text {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .coach-tip {
+      margin-top: 6px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .hint-panel {
+      background: #f5f3ff;
+      border: 1px dashed #a78bfa;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #4c1d95;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.18);
+      animation: slideUp 0.22s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .topic-chip {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .topic-chip.selected {
+      border-color: var(--ai-purple);
+      background: var(--ai-light);
+      color: #5b21b6;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .tier-card {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .tier-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .tier-card b {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .tier-card span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.3;
+      display: block;
+    }
+    .guide-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #334155;
+      margin: 10px 0;
+    }
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 1.12rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <button type="button" class="app-title" onclick="goHome()" title="홈으로 이동"><img src="/icon-192.png" alt="시라소니영어킹" class="app-logo-img" /><span>시라소니영어킹</span></button>
+    <div class="header-actions">
+      <div class="badge-total" id="totalDoneBadge">누적 암기 0 / 0</div>
+      <button class="icon-header-btn" onclick="openAiModal(true)">⚙️ AI 설정</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="dayGoalLabel">학습을 시작해 보세요</span>
+      <span id="dayGoalCount">0 / 0 완료</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="dayGoalFill"></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section id="tab-study">
+    <div class="day-tabs" id="dayTabsContainer"></div>
+
+    <div id="studyControlsWrap" class="hidden">
+      <div class="filter-tabs">
+        <button class="pill-btn active" onclick="selectFilter('all')" id="filter-all">전체 (25)</button>
+        <button class="pill-btn" onclick="selectFilter('word')" id="filter-word">핵심 단어 (20)</button>
+        <button class="pill-btn" onclick="selectFilter('sentence')" id="filter-sentence">실전 문장 (5)</button>
+      </div>
+
+      <div class="topic-badge-bar" id="dayTopicBar">
+        <span id="dayTopicText">📌 오늘의 주제: 실전 회화</span>
+        <span style="font-size:0.74rem; color:var(--muted);">문장 구성·이유 포함</span>
+      </div>
+
+      <div class="action-banners">
+        <div class="mini-banner teal" onclick="switchTab('roleplay')">
+          <div>
+            <b>🎭 실전 롤플레잉</b>
+            <span>배운 표현으로 AI와 직접 영어로 대화하기</span>
+          </div>
+          <button class="mini-banner-btn" style="background:var(--teal);">대화 시작 ➔</button>
+        </div>
+        <div class="mini-banner purple" onclick="openAiModal(false)">
+          <div>
+            <b>✨ 새 Day 생성</b>
+            <span>단어 20 + 문장 5 매일 무제한 추가</span>
+          </div>
+          <button class="mini-banner-btn" style="background:var(--ai-purple);" id="openGenModalBtn">Day 생성 +</button>
+        </div>
+      </div>
+
+      <div class="quick-bar">
+        <span>🔊 터치해 발음 듣고 따라 말하기</span>
+        <button class="btn-mini" onclick="markQuickFive()">⚡ 5개 일괄 완료</button>
+      </div>
+    </div>
+
+    <div id="studyList"></div>
+  </section>
+
+  <section id="tab-review" class="hidden">
+    <div class="quick-bar">
+      <span>🇰🇷 기본 설정: 한국어 뜻만 보고 영어 정답 맞히기</span>
+      <button class="btn-mini" onclick="nextReviewItem()">다음 문제 ➔</button>
+    </div>
+    <div class="panel-card" id="reviewCard">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag tag-word" id="revTypeTag">핵심 단어</span>
+        <span style="font-size:0.8rem; color:var(--muted);" id="revPoolInfo">암기완료 복습</span>
+      </div>
+      <div class="prompt-ko" id="revKoPrompt">먼저 오늘의 학습 탭에서 Day 1을 생성해 주세요!</div>
+      <div style="text-align:center;">
+        <button class="action-btn mic" id="revMicBtn" onclick="startReviewSpeech()" style="padding:10px 18px; font-size:0.95rem;">
+          🎤 정답 말하기
+        </button>
+      </div>
+      <div class="input-group">
+        <input type="text" id="revTextInput" class="text-input" placeholder="영어 정답을 직접 입력하세요..." onkeydown="if(event.key==='Enter') checkReviewText()" />
+        <button class="primary-btn" onclick="checkReviewText()">정답 확인</button>
+      </div>
+      <div class="feedback-box" id="revFeedback"></div>
+      <button class="primary-btn full-btn hidden" id="revNextBtn" onclick="nextReviewItem()">다음 복습 문제 ➔</button>
+    </div>
+  </section>
+
+  <section id="tab-roleplay" class="hidden">
+    <div class="day-tabs" id="rpScenarioTabs">
+      <button class="pill-btn active" onclick="selectRpScenario(this, '배운 표현에 딱 맞는 자연스러운 일상 대화 상황')" id="rp-auto">🎯 배운 표현 맞춤</button>
+      <button class="pill-btn" onclick="selectRpScenario(this, '카페나 식당에서 오랜만에 만난 친구와 수다 떨기')" id="rp-friend">☕ 친구와 수다</button>
+      <button class="pill-btn" onclick="selectRpScenario(this, '직장 동료와 업무 일정 조율 및 회의 대화')" id="rp-work">💼 직장·일정 조율</button>
+      <button class="pill-btn" onclick="selectRpScenario(this, '해외여행 중 식당·호텔·길 묻기 실전 상황')" id="rp-travel">✈️ 해외여행 상황</button>
+    </div>
+
+    <div class="mission-box">
+      <div class="mission-title">
+        <span id="rpMissionHeader">🎯 이번 대화 미션 표현 (터치하면 발음·뜻 확인)</span>
+        <button class="btn-mini" style="background:#ccfbf1; color:#0f766e; border-color:#5eead4;" onclick="startNewRoleplay()">🔄 새 대화</button>
+      </div>
+      <div class="mission-chips" id="rpMissionChips"></div>
+      <div id="rpMissionMeaning" style="font-size:0.78rem; color:#0f766e; margin-top:6px; font-weight:600;"></div>
+    </div>
+
+    <div class="panel-card" style="padding:14px;">
+      <div class="scene-banner" id="rpSceneBanner">상황을 불러오는 중...</div>
+      <div class="chat-stream" id="rpChatStream"></div>
+      <div id="rpHintBox" class="hint-panel hidden"></div>
+
+      <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+        <button class="action-btn mic" id="rpMicBtn" onclick="startRoleplaySpeech()" style="flex:1; justify-content:center; padding:10px;">
+          🎤 영어로 말하기
+        </button>
+        <button class="action-btn" onclick="toggleRoleplayHint()" style="padding:10px 12px;">
+          💡 대답 힌트
+        </button>
+      </div>
+
+      <div class="input-group" style="margin-top:8px;">
+        <input type="text" id="rpTextInput" class="text-input" placeholder="영어로 대답을 입력하거나 마이크를 누르세요..." onkeydown="if(event.key==='Enter') sendRoleplayMessage()" />
+        <button class="primary-btn" id="rpSendBtn" onclick="sendRoleplayMessage()" style="background:var(--teal);">전송</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-attendance" class="hidden">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="attMonthCount">0일</div>
+        <div class="stat-lbl">이번 달 출석일</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="attStreakCount">0일</div>
+        <div class="stat-lbl">연속 학습 스트릭</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="attRatePercent">0%</div>
+        <div class="stat-lbl">이번 달 달성률</div>
+      </div>
+    </div>
+
+    <div class="panel-card" style="padding:16px;">
+      <div class="cal-header">
+        <button class="btn-mini" onclick="changeCalMonth(-1)">◀ 이전 달</button>
+        <div class="cal-month-title" id="calMonthTitle">2026년 12월</div>
+        <button class="btn-mini" onclick="changeCalMonth(1)">다음 달 ▶</button>
+      </div>
+
+      <div class="cal-weekdays">
+        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div class="cal-detail" id="calDetailBox">날짜를 누르면 해당 날의 학습 기록을 확인할 수 있습니다.</div>
+
+      <button class="primary-btn full-btn" id="manualCheckInBtn" onclick="manualCheckInToday()" style="background:var(--success); margin-top:12px;">
+        ✅ 오늘 출석 도장 찍기
+      </button>
+    </div>
+  </section>
+
+  <section id="tab-exam" class="hidden">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="examPoolCount">0</div>
+        <div class="stat-lbl">암기완료 누적</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="examBestScore">-</div>
+        <div class="stat-lbl">최고 시험 점수</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="examCycleStatus">준비중</div>
+        <div class="stat-lbl">3일 주기 상태</div>
+      </div>
+    </div>
+
+    <div id="examIntro" class="panel-card">
+      <h3 style="margin:0 0 8px;">📝 3일 정기 실전 테스트</h3>
+      <p style="margin:0 0 12px; font-size:0.88rem; color:var(--muted); line-height:1.5;">
+        누적된 <b>✅ 암기완료</b> 표현을 모아 한→영 말하기·작문 및 원어민 발음 받아쓰기 혼합 시험(최대 10문항, 80점 합격)을 진행합니다.
+      </p>
+      <button class="primary-btn full-btn" onclick="startExam()">정기시험 시작하기</button>
+    </div>
+
+    <div id="examActive" class="panel-card hidden">
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; color:var(--primary);">
+        <span id="examQNum">문제 1 / 10</span>
+        <span id="examQMode">한→영 실전</span>
+      </div>
+      <div class="prompt-ko" id="examPrompt"></div>
+      <div style="text-align:center; margin-bottom:8px;">
+        <button class="action-btn hidden" id="examListenBtn" onclick="playExamAudio()">🔊 발음 다시 듣기</button>
+        <button class="action-btn mic" id="examMicBtn" onclick="startExamSpeech()">🎤 음성으로 답하기</button>
+      </div>
+      <div class="input-group">
+        <input type="text" id="examInput" class="text-input" placeholder="정답 영어를 입력하거나 말하세요" onkeydown="if(event.key==='Enter') submitExamAnswer()" />
+        <button class="primary-btn" onclick="submitExamAnswer()">제출</button>
+      </div>
+    </div>
+
+    <div id="examResult" class="panel-card hidden"></div>
+  </section>
+
+  <section id="tab-quiz" class="hidden">
+    <div class="day-tabs">
+      <button class="pill-btn active" onclick="setQuizMode('mix')" id="qmode-mix">🎲 종합 랜덤</button>
+      <button class="pill-btn" onclick="setQuizMode('en2ko')" id="qmode-en2ko">🇺🇸 영→한</button>
+      <button class="pill-btn" onclick="setQuizMode('ko2en')" id="qmode-ko2en">🇰🇷 한→영</button>
+      <button class="pill-btn" onclick="setQuizMode('listen')" id="qmode-listen">🎧 리스닝</button>
+    </div>
+    <div class="quick-bar">
+      <span>🔥 연속 정답: <b id="quizStreak" style="color:var(--primary);">0연승</b></span>
+      <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+        <input type="checkbox" id="quizOnlyDone" onchange="nextQuiz()" /> 암기완료만 출제
+      </label>
+    </div>
+    <div class="panel-card" id="quizCard">
+      <div style="font-size:0.8rem; color:var(--muted); font-weight:700;" id="quizHint">알맞은 뜻을 고르세요</div>
+      <div class="prompt-ko" id="quizPrompt"></div>
+      <div style="text-align:center; margin-bottom:12px;">
+        <button class="action-btn" id="quizAudioBtn" onclick="playQuizAudio()">🔊 발음 듣기</button>
+      </div>
+      <div id="quizChoices"></div>
+      <button class="primary-btn full-btn hidden" id="quizNextBtn" onclick="nextQuiz()">다음 퀴즈 ➔</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="aiModal" onclick="if(event.target===this) closeAiModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="aiModalTitle">✨ AI 새 Day 생성</div>
+      <button class="close-btn" onclick="closeAiModal()">✕</button>
+    </div>
+
+    <div id="aiGenSection">
+      <div style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">
+        생성할 학습 주제를 고르거나 직접 입력해 주세요. 기존 단어와 겹치지 않게 새 <b>단어 20개 + 문장 5개</b>(문장 구성·이유 해설 포함)를 만들어 줍니다.
+      </div>
+      <div class="topic-grid" id="topicGrid">
+        <button class="topic-chip selected" onclick="selectTopic(this, '원어민이 매일 쓰는 필수 일상 회화')">🎲 일상 핵심 회화</button>
+        <button class="topic-chip" onclick="selectTopic(this, '해외여행 공항·호텔·식당·쇼핑 실전 영어')">✈️ 해외여행·식당</button>
+        <button class="topic-chip" onclick="selectTopic(this, '직장 동료·비즈니스·전화·일정 조율 회화')">💼 직장·비즈니스</button>
+        <button class="topic-chip" onclick="selectTopic(this, '감정 표현·리액션·친구와 수다 떨기')">💬 리액션·감정표현</button>
+        <button class="topic-chip" onclick="selectTopic(this, '병원·약국·긴급상황·문제 해결 영어')">🏥 병원·문제해결</button>
+        <button class="topic-chip" onclick="selectTopic(this, '미드·유튜브에 자주 나오는 원어민 구동사')">🎬 미드 핵심 구동사</button>
+      </div>
+      <input type="text" id="customTopicInput" class="text-input" placeholder="직접 주제 입력 (예: 카페 주문, 운동과 건강, 자동차 운전 등)" style="margin-top:4px;" />
+
+      <button class="primary-btn full-btn" id="generateDayBtn" onclick="generateNewDay()" style="background:linear-gradient(135deg, #6d28d9, #4f46e5);">
+        🚀 Day 1 생성하기 (단어 20 + 문장 5)
+      </button>
+
+      <div id="aiStatusMsg" style="margin-top:10px; font-size:0.84rem; text-align:center; font-weight:700; word-break:break-word;"></div>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+    <div>
+      <div style="font-size:0.88rem; font-weight:800; margin-bottom:4px;">🧠 AI 모델 등급 선택</div>
+      <div class="tier-grid">
+        <div class="tier-card selected" id="tier-pro" onclick="selectAiTier('pro')">
+          <b>👑 최고지능 Pro 우선</b>
+          <span>가장 똑똑한 Gemini Pro 우선 사용 (유료/상위 한도 연동)</span>
+        </div>
+        <div class="tier-card" id="tier-flash" onclick="selectAiTier('flash')">
+          <b>⚡ 초고속 Flash</b>
+          <span>빠른 생성 속도, 무료 등급에서 넉넉하게 사용</span>
+        </div>
+      </div>
+
+      <div style="font-size:0.88rem; font-weight:800; margin-bottom:4px;">🔊 보통 듣기 속도 설정 (기본 0.85배속)</div>
+      <div class="tier-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="tier-card" id="norm-075" onclick="selectNormalRate(0.75, true)">
+          <b>🧘 차분하게</b>
+          <span>0.75배속</span>
+        </div>
+        <div class="tier-card selected" id="norm-085" onclick="selectNormalRate(0.85, true)">
+          <b>🗣️ 자연 회화</b>
+          <span>0.85배속 (추천)</span>
+        </div>
+        <div class="tier-card" id="norm-095" onclick="selectNormalRate(0.95, true)">
+          <b>⚡ 약간 빠르게</b>
+          <span>0.95배속</span>
+        </div>
+      </div>
+
+      <div style="font-size:0.88rem; font-weight:800; margin-bottom:4px;">🐢 천천히 듣기 속도 설정 (기본 0.70배속)</div>
+      <div class="tier-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="tier-card" id="slow-060" onclick="selectSlowRate(0.60, true)">
+          <b>🐌 꽤 느리게</b>
+          <span>0.60배속</span>
+        </div>
+        <div class="tier-card selected" id="slow-070" onclick="selectSlowRate(0.70, true)">
+          <b>🐢 표준 느리게</b>
+          <span>0.70배속 (추천)</span>
+        </div>
+        <div class="tier-card" id="slow-080" onclick="selectSlowRate(0.80, true)">
+          <b>🚶 약간 느리게</b>
+          <span>0.80배속</span>
+        </div>
+      </div>
+
+      <div style="font-size:0.88rem; font-weight:800; margin-bottom:6px;">🔑 Gemini API 키 설정 (보안 * 마스킹 보호)</div>
+      <div class="input-group" style="margin-top:4px;">
+        <input
+          type="text"
+          id="apiKeyInput"
+          class="text-input"
+          placeholder="API 키 붙여넣기 (저장 시 *로 가려집니다)"
+          autocomplete="off"
+          spellcheck="false"
+          onfocus="handleApiKeyFocus()"
+          oninput="handleApiKeyTyping()"
+        />
+        <button class="action-btn" id="toggleRevealBtn" onclick="toggleRevealApiKey()" style="padding:10px;" title="키 확인">👁️</button>
+        <button class="action-btn" onclick="clearApiKeyInput()" style="padding:10px;">지우기</button>
+        <button class="primary-btn" onclick="saveApiKey()">저장</button>
+      </div>
+      <div class="guide-box">
+        <b>📌 안내:</b> 주제를 선택하거나 직접 입력한 뒤 생성 버튼을 누르면, 원어민 필수 단어 20개와 실전 문장 5개(예문·문장 구성·이유 해설 포함)가 자동으로 저장됩니다.
+      </div>
+      <div id="customDayManageBox" class="hidden" style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; background:#fef2f2; padding:9px 12px; border-radius:10px; font-size:0.8rem;">
+        <span id="customDayCountText" style="color:#991b1b; font-weight:700;">생성된 학습: 0개 Day</span>
+        <button class="btn-mini" style="background:#fee2e2; color:#dc2626; border-color:#fca5a5;" onclick="deleteLastCustomDay()">마지막 Day 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('study')" id="nav-study">
+    <span class="nav-icon">📖</span><span>학습</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('review')" id="nav-review">
+    <span class="nav-icon">🔄</span><span>복습</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('roleplay')" id="nav-roleplay">
+    <span class="nav-icon">🎭</span><span>롤플레잉</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('attendance')" id="nav-attendance">
+    <span class="nav-icon">📅</span><span>출석체크</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('exam')" id="nav-exam">
+    <span class="nav-icon">📝</span><span>3일시험</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('quiz')" id="nav-quiz">
+    <span class="nav-icon">🎲</span><span>퀴즈</span>
+  </button>
+</nav>
+
+<script>
+let customItems = JSON.parse(localStorage.getItem('ds_custom_items') || '[]');
+let completedIds = JSON.parse(localStorage.getItem('ds_completed') || '[]');
+let bestExamScore = localStorage.getItem('ds_best_exam') || null;
+let geminiApiKey = localStorage.getItem('ds_gemini_api_key') || '';
+let aiTier = localStorage.getItem('ds_ai_tier') || 'pro';
+let normalRate = parseFloat(localStorage.getItem('ds_normal_rate_v3') || '0.85');
+let slowRate = parseFloat(localStorage.getItem('ds_slow_rate_v3') || '0.70');
+let attendanceMap = JSON.parse(localStorage.getItem('ds_attendance_map') || '{}');
+
+let isKeyMaskedMode = false;
+let isKeyRevealed = false;
+
+let currentDay = 1;
+let currentFilter = 'all';
+let selectedTopic = '원어민이 매일 쓰는 필수 일상 회화';
+let currentReviewItem = null;
+let examQuestions = [];
+let examIdx = 0;
+let examScore = 0;
+let examWrongs = [];
+let quizMode = 'mix';
+let quizCurrent = null;
+let quizStreak = 0;
+
+const nowDate = new Date();
+let calYear = nowDate.getFullYear();
+let calMonth = nowDate.getMonth();
+
+let rpScenario = '배운 표현에 딱 맞는 자연스러운 일상 대화 상황';
+let rpMissions = [];
+let rpHistory = [];
+let rpCurrentHint = null;
+let rpOfflineStep = 0;
+
+function getTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function recordTodayAttendance(addedCount = 1) {
+  const key = getTodayKey();
+  attendanceMap[key] = (attendanceMap[key] || 0) + addedCount;
+  localStorage.setItem('ds_attendance_map', JSON.stringify(attendanceMap));
+}
+
+function getAllData() {
+  return customItems;
+}
+
+function getMaxDay() {
+  if (customItems.length === 0) return 0;
+  return customItems.reduce((max, item) => Math.max(max, item.day), 0);
+}
+
+function saveState() {
+  localStorage.setItem('ds_completed', JSON.stringify(completedIds));
+  updateHeaderProgress();
+}
+
+function speak(text, rate = normalRate) {
+  if (!('speechSynthesis' in window)) {
+    alert('이 브라우저에서는 음성 재생을 지원하지 않습니다.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/^A:\s*|^B:\s*/g, '');
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = 'en-US';
+  utter.rate = Math.max(0.55, Math.min(1.2, Number(rate) || 0.70));
+  window.speechSynthesis.speak(utter);
+}
+
+function normalizeText(str) {
+  return str.toLowerCase()
+    .replace(/i'm/g, 'i am')
+    .replace(/it's/g, 'it is')
+    .replace(/that's/g, 'that is')
+    .replace(/let's/g, 'let us')
+    .replace(/don't/g, 'do not')
+    .replace(/couldn't/g, 'could not')
+    .replace(/i'll/g, 'i will')
+    .replace(/[^a-z0-9\s]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function similarity(a, b) {
+  const s1 = normalizeText(a);
+  const s2 = normalizeText(b);
+  if (!s1 || !s2) return 0;
+  if (s1 === s2) return 100;
+  const w1 = s1.split(' ');
+  const w2 = s2.split(' ');
+  let matches = 0;
+  w2.forEach(w => { if (w1.includes(w)) matches++; });
+  return Math.round((matches / Math.max(w1.length, w2.length)) * 100);
+}
+
+function checkMissionMatch(userText, targetEn) {
+  const u = normalizeText(userText);
+  const t = normalizeText(targetEn);
+  if (!u || !t) return false;
+  if (u.includes(t)) return true;
+  const tWords = t.split(' ').filter(w => w.length > 2);
+  if (tWords.length === 0) return u.includes(t);
+  let hit = 0;
+  tWords.forEach(w => {
+    const stem = w.slice(0, Math.max(3, w.length - 1));
+    if (u.includes(stem)) hit++;
+  });
+  return hit >= Math.ceil(tWords.length * 0.75);
+}
+
+function recognizeSpeech(onResult, btnEl) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert('현재 브라우저에서는 마이크 음성 인식이 지원되지 않습니다. 크롬 브라우저에서 열거나 아래 입력창을 이용해 주세요!');
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  if (btnEl) btnEl.classList.add('listening');
+  rec.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    onResult(transcript);
+  };
+  rec.onerror = () => {
+    alert('음성이 인식되지 않았습니다. 마이크 권한을 허용하고 다시 말씀해 주세요.');
+  };
+  rec.onend = () => {
+    if (btnEl) btnEl.classList.remove('listening');
+  };
+  rec.start();
+}
+
+function updateHeaderProgress() {
+  const all = getAllData();
+  const maxDay = getMaxDay();
+  document.getElementById('totalDoneBadge').textContent = `누적 암기 ${completedIds.length} / ${all.length}`;
+
+  if (maxDay === 0) {
+    document.getElementById('dayGoalLabel').textContent = '첫 학습 Day를 생성해 주세요';
+    document.getElementById('dayGoalCount').textContent = '0 / 0 완료';
+    document.getElementById('dayGoalFill').style.width = '0%';
+    return;
+  }
+
+  const dayItems = all.filter(d => d.day === currentDay);
+  const dayDone = dayItems.filter(d => completedIds.includes(d.id)).length;
+  const totalCount = dayItems.length || 25;
+  document.getElementById('dayGoalLabel').textContent = `Day ${currentDay} 오늘의 목표`;
+  document.getElementById('dayGoalCount').textContent = `${dayDone} / ${totalCount} 완료`;
+  document.getElementById('dayGoalFill').style.width = `${Math.round((dayDone / totalCount) * 100)}%`;
+}
+
+function renderDayTabs() {
+  const maxDay = getMaxDay();
+  const container = document.getElementById('dayTabsContainer');
+  if (maxDay > 0 && currentDay > maxDay) currentDay = maxDay;
+  if (maxDay > 0 && currentDay < 1) currentDay = 1;
+
+  let html = '';
+  for (let d = 1; d <= maxDay; d++) {
+    html += `<button class="pill-btn ${d === currentDay ? 'active' : ''}" onclick="selectDay(${d})" id="dayBtn-${d}">📅 Day ${d}</button>`;
+  }
+  const nextDay = maxDay + 1;
+  html += `<button class="pill-btn ai-gen-pill" onclick="openAiModal(false)">✨ + Day ${nextDay}</button>`;
+  container.innerHTML = html;
+
+  const activeBtn = document.getElementById(`dayBtn-${currentDay}`);
+  if (activeBtn) {
+    activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  document.getElementById('openGenModalBtn').textContent = `Day ${nextDay} 생성 +`;
+  document.getElementById('generateDayBtn').textContent = `🚀 Day ${nextDay} 생성하기 (단어 20 + 문장 5)`;
+}
+
+function selectDay(day) {
+  currentDay = day;
+  renderDayTabs();
+  updateHeaderProgress();
+  renderStudyList();
+}
+
+function selectFilter(f) {
+  currentFilter = f;
+  ['all', 'word', 'sentence'].forEach(k => document.getElementById(`filter-${k}`).classList.toggle('active', k === f));
+  renderStudyList();
+}
+
+function toggleDone(id) {
+  if (completedIds.includes(id)) {
+    completedIds = completedIds.filter(x => x !== id);
+  } else {
+    completedIds.push(id);
+    recordTodayAttendance(1);
+  }
+  saveState();
+  renderStudyList();
+}
+
+function markQuickFive() {
+  const all = getAllData();
+  const dayItems = all.filter(d => d.day === currentDay && !completedIds.includes(d.id)).slice(0, 5);
+  if (dayItems.length === 0) return;
+  dayItems.forEach(item => completedIds.push(item.id));
+  recordTodayAttendance(dayItems.length);
+  saveState();
+  renderStudyList();
+}
+
+function renderStudyList() {
+  const container = document.getElementById('studyList');
+  const controlsWrap = document.getElementById('studyControlsWrap');
+  const all = getAllData();
+  const maxDay = getMaxDay();
+
+  if (maxDay === 0 || all.length === 0) {
+    controlsWrap.classList.add('hidden');
+    container.innerHTML = `
+      <div class="empty-hero">
+        <div style="font-size:2.4rem; margin-bottom:8px;">🦁👑</div>
+        <h3>시라소니영어킹에 오신 것을 환영합니다!</h3>
+        <p>아직 생성된 학습 Day가 없습니다.<br/>원하는 주제를 선택해 <b>Day 1(단어 20개 + 문장 5개)</b>을 생성하고 바로 학습을 시작해 보세요!</p>
+        <div class="hero-btn-stack">
+          <button class="primary-btn full-btn" onclick="openAiModal(false)" style="background:linear-gradient(135deg, #6d28d9, #4f46e5);">
+            🚀 Day 1 생성하기 (단어 20 + 문장 5)
+          </button>
+          <button class="action-btn full-btn" onclick="openAiModal(true)" style="justify-content:center;">
+            🔑 Gemini API 키 먼저 설정하기
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  controlsWrap.classList.remove('hidden');
+  const dayItems = all.filter(d => d.day === currentDay);
+  const topicName = (dayItems[0] && dayItems[0].topic) ? dayItems[0].topic : '실전 원어민 회화';
+  document.getElementById('dayTopicText').textContent = `📌 Day ${currentDay} 주제: ${topicName}`;
+
+  const list = dayItems.filter(d => currentFilter === 'all' || d.type === currentFilter);
+  container.innerHTML = list.map(item => {
+    const isDone = completedIds.includes(item.id);
+    const lines = item.exEn.split(' / ');
+    const safeEn = item.en.replace(/"/g, '&quot;').replace(/`/g, '');
+    const structureHtml = item.structure
+      ? `<div class="grammar-row">🧩 <b>문장 구성:</b> ${item.structure}</div>`
+      : '';
+    const reasonHtml = item.reason
+      ? `<div class="grammar-reason">💡 <b>왜 이런 구성일까?:</b> ${item.reason}</div>`
+      : '';
+    const grammarBlock = (structureHtml || reasonHtml)
+      ? `<div class="grammar-box">${structureHtml}${reasonHtml}</div>`
+      : '';
+
+    return `
+      <div class="card ${isDone ? 'done' : ''}" id="card-${item.id}">
+        <div class="card-head">
+          <div>
+            <span class="tag ${item.type === 'word' ? 'tag-word' : 'tag-sent'}">${item.type === 'word' ? '핵심 단어' : '실전 문장'}</span>
+            <span class="tag tag-ai">Day ${item.day}</span>
+          </div>
+          <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone(${item.id})">${isDone ? '✅ 암기완료' : '⬜ 암기체크'}</button>
+        </div>
+        <div class="en-main">${item.en}</div>
+        <div class="phonetic">${item.phonetic || ''}</div>
+        <div class="ko-main">${item.ko}</div>
+        <div class="audio-row">
+          <button class="action-btn" onclick="speak(\`${safeEn}\`, normalRate)">🔊 보통 듣기</button>
+          <button class="action-btn" onclick="speak(\`${safeEn}\`, slowRate)">🐢 천천히</button>
+          <button class="action-btn mic" id="mic-${item.id}" onclick="practiceCardSpeech(${item.id})">🎤 따라 말하기</button>
+        </div>
+        <div class="dialogue-box">
+          ${lines.map(l => `<div class="dialogue-line" onclick="speak(\`${l.replace(/"/g, '&quot;').replace(/`/g, '')}\`, normalRate)">💬 ${l} 🔊</div>`).join('')}
+          <div class="dialogue-ko">${item.exKo}</div>
+          ${grammarBlock}
+        </div>
+        <div class="speech-result" id="res-${item.id}"></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function practiceCardSpeech(id) {
+  const item = getAllData().find(d => d.id === id);
+  if (!item) return;
+  const btn = document.getElementById(`mic-${id}`);
+  const resBox = document.getElementById(`res-${id}`);
+  recognizeSpeech((spoken) => {
+    const score = similarity(spoken, item.en);
+    resBox.className = `speech-result show ${score >= 75 ? 'good' : 'try'}`;
+    resBox.innerHTML = `👉 인식된 발음: <b>"${spoken}"</b> (일치율 ${score}%) ${score >= 75 ? '🎉 훌륭해요!' : '🔁 다시 한 번 말해볼까요?'}`;
+  }, btn);
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 35000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function callGeminiWithFallback(rawKey, promptText, onProgress) {
+  const apiKey = rawKey.trim().replace(/^["']|["']$/g, '');
+  let lastError = null;
+
+  const fallbackModels = aiTier === 'pro'
+    ? ['gemini-3.8-pro', 'gemini-3.7-pro', 'gemini-3.5-pro', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash']
+    : ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+
+  let discoveredModels = [];
+  try {
+    if (onProgress) onProgress('최신 Gemini 모델 확인 중...');
+    const listRes = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      {},
+      6000
+    );
+    const listData = await listRes.json();
+    if (listRes.ok && Array.isArray(listData.models)) {
+      const validNames = listData.models
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(n => n.includes('gemini') && !n.includes('image') && !n.includes('audio') && !n.includes('tts') && !n.includes('embedding') && !n.includes('robotics'));
+
+      const proList = validNames.filter(n => n.includes('pro')).sort().reverse();
+      const flashList = validNames.filter(n => n.includes('flash') && !n.includes('lite')).sort().reverse();
+      const liteList = validNames.filter(n => n.includes('flash-lite')).sort().reverse();
+
+      if (aiTier === 'pro') {
+        discoveredModels = [...proList, ...flashList, ...liteList];
+      } else {
+        discoveredModels = [...flashList, ...liteList, ...proList];
+      }
+    }
+  } catch (e) {
+    // Use static fallback
+  }
+
+  const orderedModels = [...new Set([...discoveredModels, ...fallbackModels])];
+
+  async function tryGenerate(modelName, useFastThinking) {
+    const cleanModel = modelName.replace(/^models\//, '');
+    if (onProgress) {
+      const label = cleanModel.includes('pro') ? `👑 ${cleanModel}` : `⚡ ${cleanModel}`;
+      onProgress(`${label} 생성 중...`);
+    }
+
+    const genConfig = {
+      temperature: 0.85,
+      responseMimeType: 'application/json'
+    };
+    if (useFastThinking) {
+      genConfig.thinkingConfig = {
+        thinkingBudget: cleanModel.includes('pro') ? 512 : 0
+      };
+    }
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetchWithTimeout(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: promptText }] }],
+        generationConfig: genConfig
+      })
+    }, 35000);
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error?.message || `HTTP ${res.status}`);
+    }
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) throw new Error('빈 응답이 반환되었습니다.');
+    return text;
+  }
+
+  for (const model of orderedModels) {
+    try {
+      return await tryGenerate(model, true);
+    } catch (err) {
+      lastError = err;
+      const msg = err.message || '';
+      if (msg.includes('API key not valid') || msg.includes('API_KEY_INVALID')) {
+        throw err;
+      }
+      if (msg.toLowerCase().includes('thinking')) {
+        try {
+          return await tryGenerate(model, false);
+        } catch (err2) {
+          lastError = err2;
+        }
+      }
+    }
+  }
+
+  throw lastError || new Error('응답 시간이 초과되었거나 모델을 찾을 수 없습니다.');
+}
+
+function maskKeyStars(key) {
+  if (!key) return '';
+  return '*'.repeat(Math.min(36, Math.max(24, key.length)));
+}
+
+function selectAiTier(tier) {
+  aiTier = tier;
+  localStorage.setItem('ds_ai_tier', aiTier);
+  document.getElementById('tier-pro').classList.toggle('selected', tier === 'pro');
+  document.getElementById('tier-flash').classList.toggle('selected', tier === 'flash');
+}
+
+function selectNormalRate(rate, playSample = false) {
+  normalRate = Number(rate);
+  localStorage.setItem('ds_normal_rate_v3', String(normalRate));
+  document.getElementById('norm-075').classList.toggle('selected', Math.abs(normalRate - 0.75) < 0.01);
+  document.getElementById('norm-085').classList.toggle('selected', Math.abs(normalRate - 0.85) < 0.01);
+  document.getElementById('norm-095').classList.toggle('selected', Math.abs(normalRate - 0.95) < 0.01);
+  if (playSample) {
+    speak('How does this speed sound?', normalRate);
+  }
+}
+
+function selectSlowRate(rate, playSample = false) {
+  slowRate = Number(rate);
+  localStorage.setItem('ds_slow_rate_v3', String(slowRate));
+  document.getElementById('slow-060').classList.toggle('selected', Math.abs(slowRate - 0.60) < 0.01);
+  document.getElementById('slow-070').classList.toggle('selected', Math.abs(slowRate - 0.70) < 0.01);
+  document.getElementById('slow-080').classList.toggle('selected', Math.abs(slowRate - 0.80) < 0.01);
+  if (playSample) {
+    speak('How does this speed sound?', slowRate);
+  }
+}
+
+function openAiModal(settingsOnly = false) {
+  const nextDay = getMaxDay() + 1;
+  document.getElementById('aiModalTitle').textContent = settingsOnly
+    ? '⚙️ AI 학습 생성 및 API 설정'
+    : `✨ Day ${nextDay} 새 학습 생성`;
+  document.getElementById('generateDayBtn').textContent = `🚀 Day ${nextDay} 생성하기 (단어 20 + 문장 5)`;
+  selectAiTier(aiTier);
+  selectNormalRate(normalRate, false);
+  selectSlowRate(slowRate, false);
+
+  const keyInput = document.getElementById('apiKeyInput');
+  isKeyRevealed = false;
+  document.getElementById('toggleRevealBtn').textContent = '👁️';
+  if (geminiApiKey) {
+    keyInput.value = maskKeyStars(geminiApiKey);
+    isKeyMaskedMode = true;
+  } else {
+    keyInput.value = '';
+    isKeyMaskedMode = false;
+  }
+  document.getElementById('aiStatusMsg').textContent = '';
+
+  const maxDay = getMaxDay();
+  const manageBox = document.getElementById('customDayManageBox');
+  if (maxDay > 0) {
+    manageBox.classList.remove('hidden');
+    document.getElementById('customDayCountText').textContent = `생성된 학습: 총 ${maxDay}개 Day (Day 1 ~ Day ${maxDay})`;
+  } else {
+    manageBox.classList.add('hidden');
+  }
+
+  document.getElementById('aiModal').classList.remove('hidden');
+}
+
+function closeAiModal() {
+  document.getElementById('aiModal').classList.add('hidden');
+}
+
+function selectTopic(el, topicText) {
+  document.querySelectorAll('#topicGrid .topic-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTopic = topicText;
+  document.getElementById('customTopicInput').value = '';
+}
+
+function handleApiKeyFocus() {
+  const keyInput = document.getElementById('apiKeyInput');
+  if (isKeyMaskedMode) {
+    keyInput.value = '';
+    isKeyMaskedMode = false;
+  }
+}
+
+function handleApiKeyTyping() {
+  const keyInput = document.getElementById('apiKeyInput');
+  if (isKeyMaskedMode) {
+    keyInput.value = keyInput.value.replace(/\*/g, '');
+    isKeyMaskedMode = false;
+  }
+}
+
+function toggleRevealApiKey() {
+  const keyInput = document.getElementById('apiKeyInput');
+  if (!geminiApiKey && isKeyMaskedMode) return;
+  if (!isKeyRevealed) {
+    const realVal = isKeyMaskedMode ? geminiApiKey : keyInput.value;
+    if (!realVal) return;
+    keyInput.value = realVal;
+    isKeyMaskedMode = false;
+    isKeyRevealed = true;
+    document.getElementById('toggleRevealBtn').textContent = '🙈';
+  } else {
+    const currentVal = keyInput.value.trim();
+    if (currentVal && !currentVal.startsWith('***')) {
+      geminiApiKey = currentVal;
+      localStorage.setItem('ds_gemini_api_key', geminiApiKey);
+    }
+    if (geminiApiKey) {
+      keyInput.value = maskKeyStars(geminiApiKey);
+      isKeyMaskedMode = true;
+    }
+    isKeyRevealed = false;
+    document.getElementById('toggleRevealBtn').textContent = '👁️';
+  }
+}
+
+function clearApiKeyInput() {
+  const keyInput = document.getElementById('apiKeyInput');
+  keyInput.value = '';
+  isKeyMaskedMode = false;
+  isKeyRevealed = false;
+  document.getElementById('toggleRevealBtn').textContent = '👁️';
+  keyInput.focus();
+}
+
+function saveApiKey() {
+  const keyInput = document.getElementById('apiKeyInput');
+  const raw = keyInput.value.trim().replace(/^["']|["']$/g, '');
+  if (!raw || /^\*+$/.test(raw)) {
+    if (geminiApiKey && /^\*+$/.test(raw)) {
+      const status = document.getElementById('aiStatusMsg');
+      status.style.color = 'var(--success)';
+      status.textContent = '✅ 이미 API 키가 안전하게 저장되어 있습니다!';
+      return;
+    }
+    alert('새 API 키를 붙여넣은 뒤 저장을 눌러 주세요.');
+    return;
+  }
+  geminiApiKey = raw;
+  localStorage.setItem('ds_gemini_api_key', geminiApiKey);
+  keyInput.value = maskKeyStars(geminiApiKey);
+  isKeyMaskedMode = true;
+  isKeyRevealed = false;
+  document.getElementById('toggleRevealBtn').textContent = '👁️';
+
+  const status = document.getElementById('aiStatusMsg');
+  status.style.color = 'var(--success)';
+  status.textContent = '✅ API 키가 *로 가려져 안전하게 저장되었습니다!';
+}
+
+function deleteLastCustomDay() {
+  const maxDay = getMaxDay();
+  if (maxDay < 1) return;
+  if (!confirm(`가장 최근에 만든 Day ${maxDay} 데이터를 삭제할까요?`)) return;
+  const removedIds = customItems.filter(i => i.day === maxDay).map(i => i.id);
+  customItems = customItems.filter(i => i.day !== maxDay);
+  completedIds = completedIds.filter(id => !removedIds.includes(id));
+  localStorage.setItem('ds_custom_items', JSON.stringify(customItems));
+  saveState();
+  currentDay = Math.max(1, maxDay - 1);
+  renderDayTabs();
+  renderStudyList();
+  openAiModal(true);
+}
+
+async function generateNewDay() {
+  const keyInput = document.getElementById('apiKeyInput');
+  const typed = keyInput.value.trim().replace(/^["']|["']$/g, '');
+  if (typed && !/^\*+$/.test(typed) && typed !== geminiApiKey) {
+    geminiApiKey = typed;
+    localStorage.setItem('ds_gemini_api_key', geminiApiKey);
+    keyInput.value = maskKeyStars(geminiApiKey);
+    isKeyMaskedMode = true;
+  }
+
+  const status = document.getElementById('aiStatusMsg');
+  if (!geminiApiKey) {
+    status.style.color = 'var(--danger)';
+    status.textContent = '⚠️ 먼저 아래 입력창에 Gemini API 키를 입력하고 저장해 주세요!';
+    keyInput.focus();
+    return;
+  }
+
+  const btn1 = document.getElementById('generateDayBtn');
+  btn1.disabled = true;
+
+  const targetDay = getMaxDay() + 1;
+  const customTopic = document.getElementById('customTopicInput').value.trim();
+  const dayTopic = customTopic || selectedTopic;
+  const existingWords = getAllData().slice(-100).map(i => i.en).join(', ');
+
+  let sec = 0;
+  let liveLabel = `Day ${targetDay} [${dayTopic}] 생성 중...`;
+  btn1.innerHTML = `<span class="spinner"></span>Day ${targetDay} 생성 중 (0초)`;
+  status.style.color = 'var(--ai-purple)';
+  status.textContent = `${liveLabel} (0초 경과)`;
+
+  const timer = setInterval(() => {
+    sec++;
+    btn1.innerHTML = `<span class="spinner"></span>Day ${targetDay} 생성 중 (${sec}초)`;
+    status.textContent = `${liveLabel} (${sec}초 경과)`;
+  }, 1000);
+
+  const prompt = `한국인 실전 영어회화 코치로서 주제 "${dayTopic}"에 맞는 원어민 필수 단어/숙어 20개 + 실전 회화 문장 5개(총 25개)를 JSON 배열로 생성하세요.
+중복 금지 표현: [${existingWords}]
+각 항목마다 예문(exEn)의 '문장 구성(어순/핵심 구조)'과 '왜 이런 구성으로 쓰는지 이유(원어민 뉘앙스·문법 포인트)'를 한국어로 쉽게 설명해 주세요.
+형식: [{"type":"word","en":"영어","phonetic":"[한글발음]","ko":"한국어뜻","exEn":"A: ... / B: ...","exKo":"예문해석","structure":"주어 + 동사 + 핵심구문 분석","reason":"왜 이 어순과 표현을 쓰는지 이유 설명"}]
+앞 20개는 type:"word", 뒤 5개는 type:"sentence"로 정확히 25개를 생성하세요.`;
+
+  try {
+    const rawJson = await callGeminiWithFallback(geminiApiKey, prompt, (msg) => {
+      liveLabel = `Day ${targetDay}: ${msg}`;
+    });
+
+    const cleaned = rawJson.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(cleaned);
+    if (!Array.isArray(parsed) || parsed.length < 10) {
+      throw new Error(`Day ${targetDay} 생성 데이터 형식이 올바르지 않습니다.`);
+    }
+
+    const newItems = parsed.slice(0, 25).map((item, idx) => ({
+      id: targetDay * 100 + idx + 1,
+      day: targetDay,
+      topic: dayTopic,
+      type: item.type === 'sentence' || idx >= 20 ? 'sentence' : 'word',
+      en: String(item.en || '').trim(),
+      phonetic: String(item.phonetic || '').trim(),
+      ko: String(item.ko || '').trim(),
+      exEn: String(item.exEn || '').trim(),
+      exKo: String(item.exKo || '').trim(),
+      structure: String(item.structure || '').trim(),
+      reason: String(item.reason || '').trim()
+    }));
+
+    customItems = [...customItems, ...newItems];
+    localStorage.setItem('ds_custom_items', JSON.stringify(customItems));
+
+    currentDay = targetDay;
+    currentFilter = 'all';
+    selectFilter('all');
+    renderDayTabs();
+    updateHeaderProgress();
+    renderStudyList();
+    closeAiModal();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    status.style.color = 'var(--danger)';
+    const errMsg = err.name === 'AbortError'
+      ? '요청 시간이 초과되었습니다. ⚡ 초고속 Flash 모드로 변경 후 다시 시도해 주세요.'
+      : err.message;
+    status.textContent = `❌ 생성 실패: ${errMsg}`;
+  } finally {
+    clearInterval(timer);
+    btn1.disabled = false;
+    const nextD = getMaxDay() + 1;
+    btn1.textContent = `🚀 Day ${nextD} 생성하기 (단어 20 + 문장 5)`;
+  }
+}
+
+function goHome() {
+  closeAiModal();
+  switchTab('study');
+  currentFilter = 'all';
+  ['all', 'word', 'sentence'].forEach(k => {
+    const el = document.getElementById(`filter-${k}`);
+    if (el) el.classList.toggle('active', k === 'all');
+  });
+  renderDayTabs();
+  updateHeaderProgress();
+  renderStudyList();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchTab(tab) {
+  ['study', 'review', 'roleplay', 'attendance', 'exam', 'quiz'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+  });
+  if (tab === 'review') nextReviewItem();
+  if (tab === 'roleplay' && rpHistory.length === 0) startNewRoleplay();
+  if (tab === 'attendance') renderAttendanceCalendar();
+  if (tab === 'exam') refreshExamStats();
+  if (tab === 'quiz') nextQuiz();
+}
+
+function changeCalMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) {
+    calMonth = 11;
+    calYear--;
+  } else if (calMonth > 11) {
+    calMonth = 0;
+    calYear++;
+  }
+  renderAttendanceCalendar();
+}
+
+function manualCheckInToday() {
+  const todayKey = getTodayKey();
+  if (!attendanceMap[todayKey]) {
+    attendanceMap[todayKey] = 1;
+    localStorage.setItem('ds_attendance_map', JSON.stringify(attendanceMap));
+  }
+  renderAttendanceCalendar();
+  document.getElementById('calDetailBox').textContent = `🎉 ${todayKey} 오늘 출석 도장이 완료되었습니다!`;
+}
+
+function calculateStreak() {
+  let streak = 0;
+  const d = new Date();
+  const fmt = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  if (!attendanceMap[fmt(d)]) {
+    d.setDate(d.getDate() - 1);
+  }
+  while (attendanceMap[fmt(d)]) {
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+function renderAttendanceCalendar() {
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const firstWeekday = new Date(calYear, calMonth, 1).getDay();
+  const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-`;
+
+  let monthAttended = 0;
+  for (let day = 1; day <= daysInMonth; day++) {
+    const key = `${monthPrefix}${String(day).padStart(2, '0')}`;
+    if (attendanceMap[key]) monthAttended++;
+  }
+
+  document.getElementById('calMonthTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
+  document.getElementById('attMonthCount').textContent = `${monthAttended}일 / ${daysInMonth}일`;
+  document.getElementById('attStreakCount').textContent = `🔥 ${calculateStreak()}일`;
+  document.getElementById('attRatePercent').textContent = `${Math.round((monthAttended / daysInMonth) * 100)}%`;
+
+  const todayKey = getTodayKey();
+  const checkBtn = document.getElementById('manualCheckInBtn');
+  if (attendanceMap[todayKey]) {
+    checkBtn.textContent = '✅ 오늘 출석 완료됨';
+  } else {
+    checkBtn.textContent = '✅ 오늘 출석 도장 찍기';
+  }
+
+  let cellsHtml = '';
+  for (let e = 0; e < firstWeekday; e++) {
+    cellsHtml += `<div class="cal-cell empty"></div>`;
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateKey = `${monthPrefix}${String(day).padStart(2, '0')}`;
+    const count = attendanceMap[dateKey] || 0;
+    const isAtt = count > 0;
+    const isToday = dateKey === todayKey;
+    cellsHtml += `
+      <div class="cal-cell ${isAtt ? 'attended' : ''} ${isToday ? 'today' : ''}" onclick="showCalDayDetail('${dateKey}')">
+        <span>${day}</span>
+        <span class="cal-stamp">${isAtt ? '✅' : '·'}</span>
+      </div>
+    `;
+  }
+  document.getElementById('calGrid').innerHTML = cellsHtml;
+}
+
+function showCalDayDetail(dateKey) {
+  const count = attendanceMap[dateKey] || 0;
+  const box = document.getElementById('calDetailBox');
+  if (count > 0) {
+    box.textContent = `📅 ${dateKey} : 출석 완료! (학습 활동 ${count}회 기록됨)`;
+  } else {
+    box.textContent = `📅 ${dateKey} : 아직 학습 기록이 없습니다.`;
+  }
+}
+
+function selectRpScenario(btn, scenarioText) {
+  document.querySelectorAll('#rpScenarioTabs .pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  rpScenario = scenarioText;
+  startNewRoleplay();
+}
+
+function pickMissionItems() {
+  const all = getAllData();
+  if (all.length === 0) {
+    rpMissions = [];
+    return;
+  }
+  const learned = all.filter(d => completedIds.includes(d.id));
+  const pool = learned.length >= 4 ? learned : all.filter(d => d.day === currentDay);
+  const finalPool = pool.length > 0 ? pool : all;
+  const shuffled = [...finalPool].sort(() => Math.random() - 0.5).slice(0, 4);
+  rpMissions = shuffled.map(item => ({ item, used: false }));
+  document.getElementById('rpMissionHeader').textContent = learned.length >= 4
+    ? `🎯 암기완료 표현 미션 (누적 ${learned.length}개 중 선별)`
+    : `🎯 Day ${currentDay} 학습 표현 미션`;
+  renderMissionChips();
+}
+
+function renderMissionChips() {
+  const box = document.getElementById('rpMissionChips');
+  box.innerHTML = rpMissions.map((m, idx) => `
+    <button class="mission-chip ${m.used ? 'used' : ''}" onclick="showMissionMeaning(${idx})">
+      ${m.used ? '✅ ' : '💬 '}${m.item.en}
+    </button>
+  `).join('');
+}
+
+function showMissionMeaning(idx) {
+  const m = rpMissions[idx];
+  if (!m) return;
+  speak(m.item.en, normalRate);
+  document.getElementById('rpMissionMeaning').innerHTML = `🔊 <b>${m.item.en}</b> = ${m.item.ko} <span style="color:var(--muted);">(예: ${m.item.exEn.split(' / ')[0]})</span>`;
+}
+
+function renderChatStream() {
+  const stream = document.getElementById('rpChatStream');
+  stream.innerHTML = rpHistory.map((msg, idx) => {
+    if (msg.role === 'ai') {
+      const safeEn = msg.en.replace(/"/g, '&quot;').replace(/`/g, '');
+      return `
+        <div class="chat-bubble ai">
+          <div style="font-weight:700;">🤖 ${msg.en}</div>
+          <div class="chat-meta">
+            <button class="chat-mini-btn" onclick="speak(\`${safeEn}\`, normalRate)">🔊 듣기</button>
+            <button class="chat-mini-btn" onclick="speak(\`${safeEn}\`, slowRate)">🐢 천천히</button>
+            <button class="chat-mini-btn" onclick="toggleChatKo(${idx})">🇰🇷 해석</button>
+          </div>
+          <div class="chat-ko-text ${msg.showKo ? '' : 'hidden'}" id="rp-ko-${idx}">${msg.ko}</div>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="chat-bubble user">
+          <div>${msg.en}</div>
+          ${msg.feedback ? `<div class="coach-tip">💡 ${msg.feedback}</div>` : ''}
+        </div>
+      `;
+    }
+  }).join('');
+  stream.scrollTop = stream.scrollHeight;
+}
+
+function toggleChatKo(idx) {
+  rpHistory[idx].showKo = !rpHistory[idx].showKo;
+  renderChatStream();
+}
+
+function toggleRoleplayHint() {
+  const box = document.getElementById('rpHintBox');
+  if (!box.classList.contains('hidden')) {
+    box.classList.add('hidden');
+    return;
+  }
+  if (rpCurrentHint) {
+    box.innerHTML = `💡 <b>추천 대답 예시:</b> "${rpCurrentHint.en}"<br/><span style="color:#6d28d9;">(${rpCurrentHint.ko})</span> <button class="btn-mini" style="margin-left:4px;" onclick="speak(\`${rpCurrentHint.en.replace(/`/g, '')}\`, normalRate)">🔊 듣기</button>`;
+  } else if (rpMissions.length > 0) {
+    const nextUnused = rpMissions.find(m => !m.used) || rpMissions[0];
+    box.innerHTML = `💡 <b>미션 표현 활용 팁:</b> 대화 속에 <b>"${nextUnused.item.en}"</b> (${nextUnused.item.ko}) 표현을 넣어서 대답해 보세요!`;
+  } else {
+    box.innerHTML = '먼저 [학습] 탭에서 Day 1을 생성해 주세요!';
+  }
+  box.classList.remove('hidden');
+}
+
+async function startNewRoleplay() {
+  pickMissionItems();
+  rpHistory = [];
+  rpCurrentHint = null;
+  rpOfflineStep = 0;
+  document.getElementById('rpHintBox').classList.add('hidden');
+
+  if (rpMissions.length === 0) {
+    document.getElementById('rpMissionChips').innerHTML = '';
+    document.getElementById('rpMissionMeaning').textContent = '';
+    document.getElementById('rpSceneBanner').innerHTML = '⚠️ 아직 생성된 학습 단어가 없습니다. 먼저 <b>[학습]</b> 탭에서 <b>Day 1</b>을 생성해 주세요!';
+    document.getElementById('rpChatStream').innerHTML = '';
+    return;
+  }
+
+  document.getElementById('rpMissionMeaning').textContent = '미션 버튼을 누르면 발음과 한국어 뜻을 바로 확인할 수 있어요.';
+  const missionListStr = rpMissions.map(m => `"${m.item.en}" (${m.item.ko})`).join(', ');
+
+  if (!geminiApiKey) {
+    const first = rpMissions[0].item;
+    document.getElementById('rpSceneBanner').innerHTML = `🎭 <b>기본 실전 롤플레잉 모드</b><br/>상황: 원어민 친구가 <b>"${first.ko}"</b> 상황에 맞는 대답을 기다리고 있어요!`;
+    const openerEn = `Hey! Quick question — how would you say "${first.ko}" in English naturally?`;
+    const openerKo = `안녕! 잠깐 질문 — "${first.ko}"라는 말을 자연스러운 영어로 어떻게 표현할까?`;
+    rpHistory.push({ role: 'ai', en: openerEn, ko: openerKo, showKo: false });
+    rpCurrentHint = { en: first.exEn.split(' / ').pop().replace(/^B:\s*/g, ''), ko: first.ko };
+    renderChatStream();
+    speak(openerEn, normalRate);
+    return;
+  }
+
+  document.getElementById('rpSceneBanner').textContent = '✨ AI 원어민 파트너가 배운 표현에 맞춘 실전 대화 상황을 만들고 있습니다...';
+  document.getElementById('rpChatStream').innerHTML = '';
+
+  const prompt = `당신은 친절한 원어민 영어 회화 파트너입니다.
+미션 표현: [${missionListStr}]
+대화 배경: "${rpScenario}"
+JSON으로만 응답:
+{"scene_ko":"상황 설명 1문장","ai_en":"원어민 첫 대사 1~2문장","ai_ko":"한국어 해석","hint_en":"미션 표현을 넣은 모범 답안 1문장","hint_ko":"모범 답안 해석"}`;
+
+  try {
+    const raw = await callGeminiWithFallback(geminiApiKey, prompt);
+    const data = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    document.getElementById('rpSceneBanner').textContent = `🎬 ${data.scene_ko}`;
+    rpHistory.push({ role: 'ai', en: data.ai_en, ko: data.ai_ko, showKo: false });
+    rpCurrentHint = { en: data.hint_en, ko: data.hint_ko };
+    renderChatStream();
+    speak(data.ai_en, normalRate);
+  } catch (err) {
+    document.getElementById('rpSceneBanner').textContent = '⚠️ AI 연결 지연으로 기본 롤플레잉으로 시작합니다.';
+    const first = rpMissions[0].item;
+    rpHistory.push({ role: 'ai', en: `Hi there! Let's practice together. Try using "${first.en}" in a sentence!`, ko: `안녕! 같이 연습해 보자. "${first.en}"(${first.ko})를 넣어서 문장으로 말해 볼래?`, showKo: false });
+    renderChatStream();
+  }
+}
+
+function startRoleplaySpeech() {
+  recognizeSpeech((spoken) => {
+    document.getElementById('rpTextInput').value = spoken;
+    sendRoleplayMessage();
+  }, document.getElementById('rpMicBtn'));
+}
+
+async function sendRoleplayMessage() {
+  const input = document.getElementById('rpTextInput');
+  const userText = input.value.trim();
+  if (!userText) return;
+  if (rpMissions.length === 0) {
+    alert('먼저 [학습] 탭에서 Day 1을 생성해 주세요!');
+    return;
+  }
+  input.value = '';
+  document.getElementById('rpHintBox').classList.add('hidden');
+  recordTodayAttendance(1);
+
+  let newlyMatched = [];
+  rpMissions.forEach(m => {
+    if (!m.used && checkMissionMatch(userText, m.item.en)) {
+      m.used = true;
+      newlyMatched.push(m.item.en);
+    }
+  });
+  renderMissionChips();
+
+  const userMsgObj = { role: 'user', en: userText, feedback: newlyMatched.length > 0 ? `🎉 미션 표현 성공: "${newlyMatched.join(', ')}"` : '' };
+  rpHistory.push(userMsgObj);
+  renderChatStream();
+
+  if (!geminiApiKey) {
+    rpOfflineStep++;
+    const nextIdx = rpOfflineStep % rpMissions.length;
+    const nextItem = rpMissions[nextIdx].item;
+    const replyEn = newlyMatched.length > 0
+      ? `Awesome job using "${newlyMatched[0]}!" Now, how would you say "${nextItem.ko}" in English?`
+      : `Nice try! Now let's try the next expression: how do you say "${nextItem.ko}" in English?`;
+    const replyKo = `잘했어요! 다음 표현 연습: "${nextItem.ko}"를 영어로 어떻게 말할까요?`;
+    rpHistory.push({ role: 'ai', en: replyEn, ko: replyKo, showKo: false });
+    rpCurrentHint = { en: nextItem.exEn.split(' / ').pop().replace(/^B:\s*/g, ''), ko: nextItem.ko };
+    renderChatStream();
+    speak(replyEn, normalRate);
+    return;
+  }
+
+  const sendBtn = document.getElementById('rpSendBtn');
+  sendBtn.disabled = true;
+  sendBtn.textContent = '...';
+
+  const remaining = rpMissions.filter(m => !m.used).map(m => `"${m.item.en}" (${m.item.ko})`).join(', ');
+  const convoLog = rpHistory.slice(-6).map(h => `${h.role === 'ai' ? 'Partner' : 'User'}: ${h.en}`).join('\n');
+
+  const prompt = `원어민 영어 회화 파트너로서 대화를 이어가세요.
+대화 기록:
+${convoLog}
+남은 미션 표현: [${remaining || '모두 사용 완료!'}]
+JSON으로만 응답:
+{"feedback_ko":"사용자 영어 문장에 대한 짧은 한국어 교정/칭찬 1줄","ai_en":"원어민 다음 대사 1~2문장","ai_ko":"한국어 해석","hint_en":"다음 모범 답안 1문장","hint_ko":"모범 답안 해석"}`;
+
+  try {
+    const raw = await callGeminiWithFallback(geminiApiKey, prompt);
+    const data = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    if (data.feedback_ko) {
+      userMsgObj.feedback = userMsgObj.feedback
+        ? `${userMsgObj.feedback} · ${data.feedback_ko}`
+        : data.feedback_ko;
+    }
+    rpHistory.push({ role: 'ai', en: data.ai_en, ko: data.ai_ko, showKo: false });
+    rpCurrentHint = { en: data.hint_en, ko: data.hint_ko };
+    renderChatStream();
+    speak(data.ai_en, normalRate);
+  } catch (err) {
+    rpHistory.push({ role: 'ai', en: "That sounds great! Tell me more about it.", ko: "좋네요! 좀 더 자세히 말해 줄래요?", showKo: false });
+    renderChatStream();
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = '전송';
+  }
+}
+
+function nextReviewItem() {
+  const all = getAllData();
+  if (all.length === 0) {
+    currentReviewItem = null;
+    document.getElementById('revKoPrompt').textContent = '먼저 [학습] 탭에서 Day 1을 생성해 주세요!';
+    document.getElementById('revPoolInfo').textContent = '데이터 없음';
+    return;
+  }
+  const pool = completedIds.length > 0 ? all.filter(d => completedIds.includes(d.id)) : all;
+  currentReviewItem = pool[Math.floor(Math.random() * pool.length)];
+  const card = document.getElementById('reviewCard');
+  card.classList.remove('correct-state', 'wrong-state');
+  document.getElementById('revTypeTag').textContent = currentReviewItem.type === 'word' ? '핵심 단어' : '실전 문장';
+  document.getElementById('revPoolInfo').textContent = completedIds.length > 0 ? `암기완료 ${completedIds.length}개 중 출제` : '생성된 전체 목록에서 출제';
+  document.getElementById('revKoPrompt').textContent = currentReviewItem.ko;
+  document.getElementById('revTextInput').value = '';
+  const fb = document.getElementById('revFeedback');
+  fb.className = 'feedback-box';
+  fb.innerHTML = '';
+  document.getElementById('revNextBtn').classList.add('hidden');
+}
+
+function gradeReview(userAns) {
+  if (!currentReviewItem) return;
+  recordTodayAttendance(1);
+  const score = similarity(userAns, currentReviewItem.en);
+  const isCorrect = score >= 80;
+  const card = document.getElementById('reviewCard');
+  const fb = document.getElementById('revFeedback');
+  card.classList.remove('correct-state', 'wrong-state');
+  if (isCorrect) {
+    card.classList.add('correct-state');
+    fb.className = 'feedback-box correct';
+    fb.innerHTML = `<b>⭕ 정답입니다!</b><br/>정답 표현: <b>${currentReviewItem.en}</b><br/>내 답변: "${userAns}"`;
+    speak(currentReviewItem.en, normalRate);
+  } else {
+    card.classList.add('wrong-state');
+    fb.className = 'feedback-box wrong';
+    fb.innerHTML = `<b>❌ 오답입니다!</b><br/>내 답변: "${userAns}"<br/>실제 정답: <b>${currentReviewItem.en}</b> <button class="btn-mini" style="margin-left:6px;" onclick="speak(\`${currentReviewItem.en.replace(/`/g, '')}\`, normalRate)">🔊 발음 듣기</button>`;
+  }
+  document.getElementById('revNextBtn').classList.remove('hidden');
+}
+
+function startReviewSpeech() {
+  const btn = document.getElementById('revMicBtn');
+  recognizeSpeech((spoken) => {
+    document.getElementById('revTextInput').value = spoken;
+    gradeReview(spoken);
+  }, btn);
+}
+
+function checkReviewText() {
+  const val = document.getElementById('revTextInput').value.trim();
+  if (!val) return;
+  gradeReview(val);
+}
+
+function refreshExamStats() {
+  document.getElementById('examPoolCount').textContent = `${completedIds.length}개`;
+  document.getElementById('examBestScore').textContent = bestExamScore !== null ? `${bestExamScore}점` : '-';
+  document.getElementById('examCycleStatus').textContent = completedIds.length >= 15 ? '응시 권장' : '누적 중';
+}
+
+function startExam() {
+  const all = getAllData();
+  if (all.length === 0) {
+    alert('먼저 [학습] 탭에서 Day 1을 생성해 주세요!');
+    return;
+  }
+  const pool = completedIds.length >= 5 ? all.filter(d => completedIds.includes(d.id)) : all.slice(0, 15);
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+  examQuestions = shuffled.map((item, i) => ({ item, mode: i % 2 === 0 ? 'ko2en' : 'dictation' }));
+  examIdx = 0;
+  examScore = 0;
+  examWrongs = [];
+  document.getElementById('examIntro').classList.add('hidden');
+  document.getElementById('examResult').classList.add('hidden');
+  document.getElementById('examActive').classList.remove('hidden');
+  renderExamQuestion();
+}
+
+function renderExamQuestion() {
+  const q = examQuestions[examIdx];
+  document.getElementById('examQNum').textContent = `문제 ${examIdx + 1} / ${examQuestions.length}`;
+  document.getElementById('examInput').value = '';
+  const listenBtn = document.getElementById('examListenBtn');
+  if (q.mode === 'ko2en') {
+    document.getElementById('examQMode').textContent = '한→영 말하기/작문';
+    document.getElementById('examPrompt').textContent = q.item.ko;
+    listenBtn.classList.add('hidden');
+  } else {
+    document.getElementById('examQMode').textContent = '🎧 원어민 발음 받아쓰기';
+    document.getElementById('examPrompt').textContent = '발음을 듣고 영어로 적거나 따라 말하세요';
+    listenBtn.classList.remove('hidden');
+    speak(q.item.en, normalRate);
+  }
+}
+
+function playExamAudio() {
+  speak(examQuestions[examIdx].item.en, normalRate);
+}
+
+function startExamSpeech() {
+  recognizeSpeech((spoken) => {
+    document.getElementById('examInput').value = spoken;
+    submitExamAnswer();
+  }, document.getElementById('examMicBtn'));
+}
+
+function submitExamAnswer() {
+  const ans = document.getElementById('examInput').value.trim();
+  if (!ans) return;
+  const q = examQuestions[examIdx];
+  const ok = similarity(ans, q.item.en) >= 80;
+  if (ok) {
+    examScore += Math.round(100 / examQuestions.length);
+  } else {
+    examWrongs.push({ item: q.item, userAns: ans });
+  }
+  examIdx++;
+  if (examIdx < examQuestions.length) {
+    renderExamQuestion();
+  } else {
+    finishExam();
+  }
+}
+
+function finishExam() {
+  recordTodayAttendance(1);
+  document.getElementById('examActive').classList.add('hidden');
+  const resEl = document.getElementById('examResult');
+  resEl.classList.remove('hidden');
+  const finalScore = examWrongs.length === 0 ? 100 : examScore;
+  if (bestExamScore === null || finalScore > Number(bestExamScore)) {
+    bestExamScore = finalScore;
+    localStorage.setItem('ds_best_exam', bestExamScore);
+  }
+  refreshExamStats();
+  const passed = finalScore >= 80;
+  resEl.innerHTML = `
+    <h3 style="margin:0 0 8px; color:${passed ? 'var(--success)' : 'var(--danger)'};">
+      ${passed ? '🎉 정기시험 합격!' : '💪 조금만 더 복습해 볼까요?'} (${finalScore}점)
+    </h3>
+    <p style="font-size:0.86rem; color:var(--muted);">총 ${examQuestions.length}문항 중 ${examQuestions.length - examWrongs.length}문항 정답</p>
+    ${examWrongs.length > 0 ? `<div style="margin-top:12px;"><b>📌 오답 노트</b>${examWrongs.map(w => `
+      <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:9px; margin-top:7px; font-size:0.84rem;">
+        <div><b>뜻:</b> ${w.item.ko}</div>
+        <div style="color:var(--danger);"><b>내 답:</b> ${w.userAns}</div>
+        <div style="color:var(--success);"><b>정답:</b> ${w.item.en}</div>
+      </div>`).join('')}</div>` : '<p style="color:var(--success); font-weight:700;">완벽합니다! 틀린 문제가 하나도 없어요.</p>'}
+    <button class="primary-btn full-btn" onclick="startExam()">다시 시험 보기</button>
+  `;
+}
+
+function setQuizMode(m) {
+  quizMode = m;
+  ['mix', 'en2ko', 'ko2en', 'listen'].forEach(k => document.getElementById(`qmode-${k}`).classList.toggle('active', k === m));
+  nextQuiz();
+}
+
+function nextQuiz() {
+  const all = getAllData();
+  if (all.length < 4) {
+    document.getElementById('quizPrompt').textContent = '먼저 [학습] 탭에서 Day 1을 생성해 주세요!';
+    document.getElementById('quizChoices').innerHTML = '';
+    return;
+  }
+  const onlyDone = document.getElementById('quizOnlyDone').checked;
+  const pool = (onlyDone && completedIds.length >= 4) ? all.filter(d => completedIds.includes(d.id)) : all;
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const activeType = quizMode === 'mix' ? ['en2ko', 'ko2en', 'listen'][Math.floor(Math.random() * 3)] : quizMode;
+  quizCurrent = { target, activeType };
+  document.getElementById('quizNextBtn').classList.add('hidden');
+
+  const distractors = all.filter(d => d.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+  if (activeType === 'en2ko') {
+    document.getElementById('quizHint').textContent = '🇺🇸 영어 표현에 알맞은 한국어 뜻을 고르세요';
+    document.getElementById('quizPrompt').textContent = target.en;
+    speak(target.en, normalRate);
+  } else if (activeType === 'ko2en') {
+    document.getElementById('quizHint').textContent = '🇰🇷 한국어 뜻에 알맞은 영어 표현을 고르세요';
+    document.getElementById('quizPrompt').textContent = target.ko;
+  } else {
+    document.getElementById('quizHint').textContent = '🎧 원어민 발음을 듣고 알맞은 뜻을 고르세요';
+    document.getElementById('quizPrompt').textContent = '🔊 소리를 듣고 정답을 선택하세요';
+    speak(target.en, normalRate);
+  }
+
+  document.getElementById('quizChoices').innerHTML = options.map(opt => {
+    const label = activeType === 'ko2en' ? opt.en : opt.ko;
+    return `<button class="choice-btn" onclick="selectQuizChoice(this, ${opt.id})">${label}</button>`;
+  }).join('');
+}
+
+function playQuizAudio() {
+  if (quizCurrent) speak(quizCurrent.target.en, normalRate);
+}
+
+function selectQuizChoice(btn, chosenId) {
+  const buttons = document.querySelectorAll('#quizChoices .choice-btn');
+  if ([...buttons].some(b => b.disabled)) return;
+  buttons.forEach(b => b.disabled = true);
+  recordTodayAttendance(1);
+  const isRight = chosenId === quizCurrent.target.id;
+  if (isRight) {
+    btn.classList.add('correct');
+    quizStreak++;
+  } else {
+    btn.classList.add('wrong');
+    quizStreak = 0;
+    buttons.forEach(b => {
+      const expected = quizCurrent.activeType === 'ko2en' ? quizCurrent.target.en : quizCurrent.target.ko;
+      if (b.textContent === expected) b.classList.add('correct');
+    });
+  }
+  document.getElementById('quizStreak').textContent = `${quizStreak}연승`;
+  document.getElementById('quizNextBtn').classList.remove('hidden');
+}
+
+renderDayTabs();
+updateHeaderProgress();
+renderStudyList();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js?v=4').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
